@@ -101,6 +101,10 @@ optimizer = torch.optim.Adam(
 
 
 ### Sample Text Prediction
+<img width="697" height="493" alt="image" src="https://github.com/user-attachments/assets/7ae4ff9b-9c4a-4c48-ac1d-80e0c0faaf34" />
+
+
+<img width="512" height="412" alt="image" src="https://github.com/user-attachments/assets/781b7423-7e8b-4d5e-a7df-d8323e34edb1" />
 
 ## RESULT
 Thus, a Bidirectional LSTM-based Named Entity Recognition model was successfully developed and trained using the NER dataset. The model was used to identify and classify named entities in sentences. Its performance was evaluated using training and validation loss graphs and a classification report.
