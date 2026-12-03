@@ -4,80 +4,103 @@
 To develop an LSTM-based model for recognizing the named entities in the text.
 
 ## Problem Statement and Dataset
+Problem Statement:
 
+Named Entity Recognition (NER) is a Natural Language Processing (NLP) task used to identify and classify named entities in text. The objective is to develop a Bidirectional Long Short-Term Memory (BiLSTM) model that analyzes sentences and predicts the correct entity tag for each word.
+
+Dataset:
+- Dataset name: NER Dataset (ner_dataset.csv)
+- Format: CSV file
+- Important columns: Sentence #, Word, POS, Tag
+- The dataset contains sentences with words and their corresponding entity tags.
+- Entity tags include B-PER, I-PER, B-ORG, I-ORG, B-LOC, I-LOC and O.
 
 ## DESIGN STEPS
 ### STEP 1: 
 
-Write your own steps
-
+Import the required Python libraries such as Pandas, NumPy, PyTorch, Matplotlib and Scikit-learn.
 ### STEP 2: 
 
-
+Load the NER dataset and preprocess the data by handling missing values and extracting unique words and tags.
 
 ### STEP 3: 
 
 
-
+Group words into sentences and convert words and tags into numerical indices using word-to-index and tag-to-index dictionaries.
 ### STEP 4: 
 
-
+Apply padding to make all sentences have a fixed length and split the dataset into training and testing sets.
 
 ### STEP 5: 
-
+Build a Bidirectional LSTM model using an embedding layer, dropout layer, BiLSTM layer and fully connected layer. Train the model using the Adam optimizer and Cross Entropy Loss.
 
 
 ### STEP 6: 
 
-
+Evaluate the model using a classification report, plot training and validation loss against epochs, and predict named entity tags for sample sentences.
 
 
 
 ## PROGRAM
 
-### Name:
+### Name: KOMALAVARSHINI.S
 
-### Register Number:
+### Register Number: 212224230133
 
-```python
+```
 class BiLSTMTagger(nn.Module):
-    # Include your code here
+    def __init__(self, vocab_size, tagset_size,
+                 embedding_dim=50, hidden_dim=100):
+        super(BiLSTMTagger, self).__init__()
 
+        self.embedding = nn.Embedding(
+            vocab_size, embedding_dim
+        )
 
+        self.dropout = nn.Dropout(0.1)
 
+        self.lstm = nn.LSTM(
+            embedding_dim,
+            hidden_dim,
+            batch_first=True,
+            bidirectional=True
+        )
 
-
-
+        self.fc = nn.Linear(
+            hidden_dim * 2,
+            tagset_size
+        )
 
     def forward(self, input_ids):
-        # Include your code here
-        
+        x = self.embedding(input_ids)
+        x = self.dropout(x)
+        x, _ = self.lstm(x)
+        return self.fc(x)
 
 
-model = 
-loss_fn = 
-optimizer = 
+model = BiLSTMTagger(
+    len(word2idx) + 1,
+    len(tag2idx)
+).to(device)
 
+loss_fn = nn.CrossEntropyLoss(ignore_index=-100)
 
-# Training and Evaluation Functions
-def train_model(model, train_loader, test_loader, loss_fn, optimizer, epochs=3):
-    # Include the training and evaluation functions
-
-
-
-    return train_losses, val_losses
-
-
+optimizer = torch.optim.Adam(
+    model.parameters(),
+    lr=0.001
+)
 ```
 
 ### OUTPUT
 
 ## Loss Vs Epoch Plot
 
-Include your plot here
+<img width="680" height="490" alt="image" src="https://github.com/user-attachments/assets/e161b15a-3d22-4b12-bf41-04e313502fff" />
+
+<img width="605" height="111" alt="image" src="https://github.com/user-attachments/assets/dc7783cf-cfe1-4812-b0bc-3c186829dfe9" />
+
 
 ### Sample Text Prediction
-Include your sample text prediction here
 
 ## RESULT
-Include your result here
+Thus, a Bidirectional LSTM-based Named Entity Recognition model was successfully developed and trained using the NER dataset. The model was used to identify and classify named entities in sentences. Its performance was evaluated using training and validation loss graphs and a classification report.
